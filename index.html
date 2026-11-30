@@ -18,11 +18,11 @@
 var dark=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;D.setAttribute('data-theme',dark?'dark':'light');
 var acc='green';try{var a=localStorage.getItem('occ-accent');if(a&&/^(green|red|black|gray|yellow)$/.test(a))acc=a}catch(e){}D.setAttribute('data-accent',acc);
 var lang='ar';try{if(localStorage.getItem('occ-lang')==='en')lang='en'}catch(e){}D.setAttribute('lang',lang);D.setAttribute('dir',lang==='en'?'ltr':'rtl');if(lang==='en'){D.classList.add('pre');setTimeout(function(){D.classList.remove('pre')},2000)}
-var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',dark?'#171315':'#f4efec');})();
+var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',dark?'#0a0a0a':'#f4efec');})();
 </script>
 <style>
 :root{--sand:#f4efec;--page:#ffffff;--ink:#251f21;--ink-2:#585254;--teal:#73a89a;--hairline:#eae9ea;--on:#fff;--acct:#73a89a;--danger:#c23a3a}
-:root[data-theme="dark"]{--sand:#221c1f;--page:#171315;--ink:#f2ece9;--ink-2:#b0a7aa;--teal:#8ec4b5;--hairline:#3a3236;--on:#fff;--acct:#8ec4b5;--danger:#ef6b6b}
+:root[data-theme="dark"]{--sand:#141414;--page:#0a0a0a;--ink:#f2ece9;--ink-2:#b0b0b0;--teal:#8ec4b5;--hairline:#262626;--on:#fff;--acct:#8ec4b5;--danger:#ef6b6b}
 :root[data-accent="red"]{--teal:#d64545;--on:#fff;--acct:#c23a3a}
 :root[data-accent="black"]{--teal:#1e1e1e;--on:#fff;--acct:#1e1e1e}
 :root[data-accent="gray"]{--teal:#6f6f73;--on:#fff;--acct:#5f5f63}
@@ -180,7 +180,7 @@ $("list").onclick=function(e){var it=e.target.closest(".item");if(!it)return;var
 var ACC={green:["#73a89a","أخضر"],red:["#d64545","أحمر"],black:["#1e1e1e","أسود"],gray:["#6f6f73","رمادي"],yellow:["#f5b800","أصفر"]};
 function setAccent(a){D.setAttribute("data-accent",a);sv("accent",a);document.querySelectorAll(".sw").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-a")===a)})}
 Object.keys(ACC).forEach(function(a){var b=document.createElement("button");b.type="button";b.className="sw";b.setAttribute("data-a",a);b.style.background=ACC[a][0];b.setAttribute("aria-label",ACC[a][1]);b.onclick=function(){setAccent(a)};$("accent").appendChild(b)});
-function setTheme(d){D.setAttribute("data-theme",d?"dark":"light");sv("theme",d?"dark":"light");$("theme-light").setAttribute("aria-pressed",!d);$("theme-dark").setAttribute("aria-pressed",d);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",d?"#171315":"#f4efec")}
+function setTheme(d){D.setAttribute("data-theme",d?"dark":"light");sv("theme",d?"dark":"light");$("theme-light").setAttribute("aria-pressed",!d);$("theme-dark").setAttribute("aria-pressed",d);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",d?"#0a0a0a":"#f4efec")}
 function setLang(l){lang=l;sv("lang",l);D.setAttribute("lang",l);D.setAttribute("dir",l==="en"?"ltr":"rtl");
  document.querySelectorAll("[data-i]").forEach(function(n){n.textContent=t(n.getAttribute("data-i"))});
  $("lang-ar").setAttribute("aria-pressed",l==="ar");$("lang-en").setAttribute("aria-pressed",l==="en");document.title=t("title");labels();render()}
