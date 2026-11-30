@@ -64,7 +64,7 @@ label.l{display:block;font-size:13px;color:var(--ink-2);margin:12px 0 4px}
 .pn input[type=text],.pn select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--hairline);border-radius:4px;background:var(--page);color:var(--ink)}
 .pn input:focus,.pn select:focus{outline:2px solid var(--ink);outline-offset:2px}
 .dts{display:grid;grid-template-columns:1fr 1.6fr 1.2fr;gap:8px;direction:ltr}
-.em{display:flex;flex-wrap:wrap;gap:8px}.em button{font-size:24px;width:46px;height:46px;border-radius:12px;border:2px solid transparent;background:var(--sand);cursor:pointer}.em button.s{border-color:var(--teal)}
+.em{display:flex;flex-wrap:wrap;gap:8px;max-height:196px;overflow-y:auto;padding:2px;-webkit-overflow-scrolling:touch}.em button{font-size:24px;width:46px;height:46px;border-radius:12px;border:2px solid transparent;background:var(--sand);cursor:pointer}.em button.s{border-color:var(--teal)}
 .r{display:flex;align-items:center;gap:8px;margin-top:14px}.r input{width:20px;height:20px;accent-color:var(--acct)}
 .er{color:var(--danger);min-height:24px;margin-top:6px}
 .bt{display:flex;gap:8px;margin-top:8px}.bt button{flex:1;font:inherit;font-size:16px;font-weight:600;min-height:48px;border-radius:16px;cursor:pointer}
@@ -110,16 +110,16 @@ label.l{display:block;font-size:13px;color:var(--ink-2);margin:12px 0 4px}
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},D=document.documentElement;
-var K="countdown_events_v1",EM=["🎂","💍","✈️","🎓","🌙","🎉","🏠","❤️","⚽","💼","🕋","🎁"],sel=EM[0],editId=null;
+var K="countdown_events_v1",EM=["📌", "🎂", "💍", "✈️", "🎓", "🌙", "🎉", "🏠", "❤️", "⚽", "💼", "🕋", "🎁", "🔔", "⏰", "📅", "🗓️", "⭐", "🎈", "🥳", "🎊", "🍰", "🧁", "🥂", "🍾", "💐", "🌹", "💝", "💑", "👶", "🍼", "👨‍👩‍👧", "🎄", "🎃", "🎆", "🧨", "🪔", "🌴", "🏖️", "🏝️", "⛰️", "🏕️", "🚗", "🚆", "🚢", "🧳", "🗺️", "🛫", "🛬", "🏨", "📚", "📝", "🏫", "🧑‍🎓", "🏆", "🥇", "🎯", "🎮", "🎬", "🎤", "🎵", "🎸", "🏋️", "🏃", "🚴", "🏊", "🏀", "🎾", "🏁", "💪", "🩺", "💊", "🦷", "🧘", "🛒", "🛍️", "💳", "💰", "💵", "🏦", "📈", "🔑", "🏡", "🛠️", "🔧", "🧹", "🪴", "🐶", "🐱", "🐑", "🌳", "🌸", "☀️", "❄️", "🌧️", "🌟", "☪️", "🕌", "📿", "🤲", "🍽️", "☕", "🍕", "🍔", "📞", "💻", "📱", "📷", "🎥", "✉️", "📦", "🎟️", "🪪", "🚀", "💡", "🔥"],sel=EM[0],editId=null;
 var T={
-ar:{title:"عدّاد المناسبات",sub:"كل مناسباتك المهمة في مكان واحد",light:"نهاري",dark:"ليلي",accent:"اللون",closing:"تطوير عمرو مصطفى توفيق",version:"v2.0",
+ar:{title:"عدّاد المناسبات",sub:"كل مناسباتك المهمة في مكان واحد",light:"نهاري",dark:"ليلي",accent:"اللون",closing:"تطوير عمرو مصطفى توفيق",version:"v2.1",
  add:"＋ مناسبة جديدة",newT:"مناسبة جديدة",editT:"تعديل المناسبة",name:"اسم المناسبة",date:"التاريخ (اليوم / الشهر / السنة)",icon:"الأيقونة",yearly:"تتكرر كل سنة (عيد ميلاد، ذكرى)",
  ph:"مثلاً: عيد ميلادي، السفر، الامتحان",save:"حفظ",cancel:"إلغاء",edit:"تعديل",del:"حذف",askdel:"حذف المناسبة؟",needn:"اكتب اسم المناسبة",badd:"التاريخ غير صحيح",
- empty:"مفيش مناسبات لسه. اضغط «مناسبة جديدة» وابدأ العدّ التنازلي.",today:"النهارده! 🎉",todayS:"اليوم",left:"متبقي",ago:"مضت",every:"كل سنة",turns:"يكمل",yrs:"سنة",dy:"اليوم",mo:"الشهر",yr:"السنة"},
-en:{title:"Occasion countdown",sub:"All your important dates in one place",light:"Light",dark:"Dark",accent:"Color",closing:"Developed by Amr Moustafa Tawfik",version:"v2.0",
+ empty:"مفيش مناسبات لسه. اضغط «مناسبة جديدة» وابدأ العدّ التنازلي.",today:"النهارده! 🎉",todayS:"اليوم",left:"متبقي",ago:"مضت",every:"كل سنة",turns:"يكمل",yrs:"سنة",dy:"اليوم",mo:"الشهر",yr:"السنة",unk:"غير معروفة"},
+en:{title:"Occasion countdown",sub:"All your important dates in one place",light:"Light",dark:"Dark",accent:"Color",closing:"Developed by Amr Moustafa Tawfik",version:"v2.1",
  add:"＋ New occasion",newT:"New occasion",editT:"Edit occasion",name:"Occasion name",date:"Date (day / month / year)",icon:"Icon",yearly:"Repeats every year (birthday, anniversary)",
  ph:"e.g. My birthday, Trip, Exam",save:"Save",cancel:"Cancel",edit:"Edit",del:"Delete",askdel:"Delete this occasion?",needn:"Enter the occasion name",badd:"Invalid date",
- empty:"No occasions yet. Tap \"New occasion\" to start counting down.",today:"Today! 🎉",todayS:"Today",left:"left",ago:"ago",every:"every year",turns:"turns",yrs:"",dy:"Day",mo:"Month",yr:"Year"}};
+ empty:"No occasions yet. Tap \"New occasion\" to start counting down.",today:"Today! 🎉",todayS:"Today",left:"left",ago:"ago",every:"every year",turns:"turns",yrs:"",dy:"Day",mo:"Month",yr:"Year",unk:"Unknown"}};
 var lang=D.getAttribute("lang")==="en"?"en":"ar";
 function t(k){return T[lang][k]}
 function loc(){return lang==="ar"?"ar-EG-u-nu-latn":"en-GB"}
@@ -134,12 +134,12 @@ function target(ev){var p=parse(ev.date),T0=today(),tt=utc(p[0],p[1],p[2]);
  if(ev.yearly){var y=new Date().getFullYear();var d=(p[1]===1&&p[2]===29)?Math.min(29,dim(y,1)):p[2];tt=utc(y,p[1],d);if(tt<T0){var y2=y+1;d=(p[1]===1&&p[2]===29)?Math.min(29,dim(y2,1)):p[2];tt=utc(y2,p[1],d)}}
  return tt}
 function days(ev){return Math.round((target(ev)-today())/864e5)}
-function fmtDate(s){var p=parse(s),d=new Date(p[0],p[1],p[2]);try{return new Intl.DateTimeFormat(loc(),{day:"numeric",month:"long",year:"numeric"}).format(d)}catch(e){return s}}
+function fmtDate(s,ny){var p=parse(s),d=new Date(p[0],p[1],p[2]),o={day:"numeric",month:"long"};if(!ny)o.year="numeric";try{return new Intl.DateTimeFormat(loc(),o).format(d)}catch(e){return s}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function nf(n){return n.toLocaleString("en-US")}
 function unit(n){var a=Math.abs(n);if(lang==="en")return a===1?"day":"days";return a===1?"يوم":a===2?"يومان":a>=3&&a<=10?"أيام":"يوم"}
 function wunit(n){if(lang==="en")return n===1?"week":"weeks";return n===1?"أسبوع":n===2?"أسبوعان":n>=3&&n<=10?"أسابيع":"أسبوع"}
-function ageNote(ev){if(!ev.yearly)return"";var p=parse(ev.date),n=new Date(target(ev)).getUTCFullYear()-p[0];if(n<=0||n>150)return"";return lang==="ar"?" · "+t("turns")+" "+nf(n)+" "+t("yrs"):" · "+t("turns")+" "+nf(n)}
+function ageNote(ev){if(!ev.yearly||ev.ny)return"";var p=parse(ev.date),n=new Date(target(ev)).getUTCFullYear()-p[0];if(n<=0||n>150)return"";return lang==="ar"?" · "+t("turns")+" "+nf(n)+" "+t("yrs"):" · "+t("turns")+" "+nf(n)}
 function weeks(d){var w=Math.floor(d/7);return d>=7?" ("+nf(w)+" "+wunit(w)+")":""}
 function render(){
  var a=load().map(function(e){e.d=days(e);return e});
@@ -147,32 +147,33 @@ function render(){
  var h=$("hero"),l=$("list");
  if(!a.length){h.innerHTML="";l.innerHTML='<div class="empty">🗓️<br>'+esc(t("empty"))+'</div>';return}
  var f=a[0];
- h.innerHTML=f.d>=0?'<div class="hero"><div class="e">'+f.e+'</div><div class="n">'+esc(f.n)+'</div>'+(f.d===0?'<div class="d">'+esc(t("today"))+'</div>':'<div class="d">'+nf(f.d)+'</div><div class="l">'+unit(f.d)+" "+t("left")+weeks(f.d)+'</div>')+'<div class="dt">'+esc(fmtDate(f.date))+esc(ageNote(f))+'</div></div>':"";
+ h.innerHTML=f.d>=0?'<div class="hero"><div class="e">'+f.e+'</div><div class="n">'+esc(f.n)+'</div>'+(f.d===0?'<div class="d">'+esc(t("today"))+'</div>':'<div class="d">'+nf(f.d)+'</div><div class="l">'+unit(f.d)+" "+t("left")+weeks(f.d)+'</div>')+'<div class="dt">'+esc(fmtDate(f.date,f.ny))+esc(ageNote(f))+'</div></div>':"";
  l.innerHTML='<div class="list">'+a.map(function(e){var c=e.d<0?"past":"";
   var k=e.d===0?'<b>'+esc(t("todayS"))+'</b>':e.d<0?'<b>'+nf(-e.d)+'</b><span>'+unit(-e.d)+" "+t("ago")+'</span>':'<b>'+nf(e.d)+'</b><span>'+unit(e.d)+'</span>';
-  return'<div class="item '+c+'" data-id="'+e.id+'"><div class="e">'+e.e+'</div><div class="i"><div class="n">'+esc(e.n)+'</div><div class="s">'+esc(fmtDate(e.date))+(e.yearly?" · "+esc(t("every")):"")+esc(ageNote(e))+'</div></div><div class="k">'+k+'</div><button type="button" class="ed">'+esc(t("edit"))+'</button><button type="button" class="del">'+esc(t("del"))+'</button></div>'}).join("")+'</div>'}
-function emo(){$("em").innerHTML=EM.map(function(x){return'<button type="button" data-e="'+x+'" class="'+(x===sel?"s":"")+'">'+x+'</button>'}).join("")}
+  return'<div class="item '+c+'" data-id="'+e.id+'"><div class="e">'+e.e+'</div><div class="i"><div class="n">'+esc(e.n)+'</div><div class="s">'+esc(fmtDate(e.date,e.ny))+(e.yearly?" · "+esc(t("every")):"")+esc(ageNote(e))+'</div></div><div class="k">'+k+'</div><button type="button" class="ed">'+esc(t("edit"))+'</button><button type="button" class="del">'+esc(t("del"))+'</button></div>'}).join("")+'</div>'}
+function emo(){var st=$("em").scrollTop;$("em").innerHTML=EM.map(function(x){return'<button type="button" data-e="'+x+'" class="'+(x===sel?"s":"")+'">'+x+'</button>'}).join("");$("em").scrollTop=st}
 function fillDate(y,m,d){var Y0=new Date().getFullYear(),ys="",ms="",ds="",i;
- for(i=Y0+50;i>=1900;i--)ys+='<option value="'+i+'">'+i+'</option>';
+ ys='<option value="0">'+t("unk")+'</option>';for(i=Y0+50;i>=1900;i--)ys+='<option value="'+i+'">'+i+'</option>';
  var fm=new Intl.DateTimeFormat(loc(),{month:"long"});
  for(i=0;i<12;i++)ms+='<option value="'+i+'">'+(i+1)+" - "+fm.format(new Date(2000,i,1))+'</option>';
  for(i=1;i<=31;i++)ds+='<option value="'+i+'">'+i+'</option>';
- $("dy").innerHTML=ys;$("dm").innerHTML=ms;$("dd").innerHTML=ds;$("dy").value=y;$("dm").value=m;$("dd").value=d}
+ $("dy").innerHTML=ys;$("dm").innerHTML=ms;$("dd").innerHTML=ds;$("dy").value=y;$("dy").onchange=lockY;$("dm").value=m;$("dd").value=d}
+function lockY(){var u=$("dy").value==="0";if(u)$("yr").checked=true;$("yr").disabled=u}
 function pad(n){return(n<10?"0":"")+n}
 function labels(){$("l-nm").textContent=t("name");$("l-dt").textContent=t("date");$("l-ic").textContent=t("icon");$("l-yr").textContent=t("yearly");$("nm").placeholder=t("ph");$("cn").textContent=t("cancel");$("sv").textContent=t("save");$("ptitle").textContent=editId?t("editT"):t("newT");$("add").textContent=t("add")}
 function open(ev){editId=ev?ev.id:null;var n=new Date();labels();
  $("nm").value=ev?ev.n:"";$("er").textContent="";sel=ev?ev.e:EM[0];$("yr").checked=ev?!!ev.yearly:false;
- var p=ev?parse(ev.date):[n.getFullYear(),n.getMonth(),n.getDate()];fillDate(p[0],p[1],p[2]);emo();$("sh").classList.add("o")}
+ var p=ev?parse(ev.date):[n.getFullYear(),n.getMonth(),n.getDate()];fillDate(ev&&ev.ny?0:p[0],p[1],p[2]);lockY();emo();$("sh").classList.add("o")}
 function close(){$("sh").classList.remove("o");editId=null}
 $("add").onclick=function(){open(null)};$("cn").onclick=close;
 $("sh").onclick=function(e){if(e.target===this)close()};
 $("em").onclick=function(e){var b=e.target.closest("button");if(b){sel=b.dataset.e;emo()}};
 $("sv").onclick=function(){var n=$("nm").value.trim().replace(/\s+/g," "),y=+$("dy").value,m=+$("dm").value,d=+$("dd").value;
  if(!n){$("er").textContent=t("needn");return}
- if(d>dim(y,m)){$("er").textContent=t("badd");return}
- var ds=y+"-"+pad(m+1)+"-"+pad(d),a=load();
- if(editId){a.forEach(function(x){if(x.id===editId){x.n=n;x.date=ds;x.e=sel;x.yearly=$("yr").checked}})}
- else a.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),n:n,date:ds,e:sel,yearly:$("yr").checked});
+ var ny=y===0;if(d>dim(ny?2000:y,m)){$("er").textContent=t("badd");return}
+ var ds=(ny?2000:y)+"-"+pad(m+1)+"-"+pad(d),a=load();
+ if(editId){a.forEach(function(x){if(x.id===editId){x.n=n;x.date=ds;x.e=sel;x.yearly=ny||$("yr").checked;x.ny=ny}})}
+ else a.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),n:n,date:ds,e:sel,yearly:ny||$("yr").checked,ny:ny});
  save(a);close();render()};
 $("list").onclick=function(e){var it=e.target.closest(".item");if(!it)return;var id=it.getAttribute("data-id");
  if(e.target.closest(".del")){if(!confirm(t("askdel")))return;save(load().filter(function(x){return x.id!==id}));render();return}
