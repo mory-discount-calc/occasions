@@ -13,10 +13,10 @@
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADTklEQVR4nO3dMW5cVRSA4RdEhbIAlIIyq6AOZShROiQWQMUiUrEAJDqUMi09q6BECmIBiJrWMfObcfzum+PM93WxopOX49/XyTjXefLyxbsNTvnk0g/AXOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYP06aUf4Cx//PXT3T/hi8+/O+ZJzvcYn/kWJwdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkBZ+beWXb57vNerLH3847Nfay5HP/OrN73uNusnJQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZAex6Wm375/felHuLfH+My3ODlI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhIC/8l2Gff/r1uOO958+eKqU4OkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgzT0WzB8/dV7X0l6++sz04438eS4ta+TbzHtAOPiqO182NauZ9oKs+K4ey/33dr1TFtkUBznbOT8rV3PtHUGxcE04iCJgyQO0qA4znn95/zXiK5n2jqD4tj+byP33df1TFtkVhxb7+XD9nU901YYF8d2ajsP2df1TNvdk5cv3i0aPer3+XFb9IrZxJODIcRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCQ33i487Z+fn9784ajvzznx5Jh8q2zfabfKOPmWCxoXx+RbZftOqw7m9DErjsm3yvaddncBQ/oYFMfkW2X7TjvnfT+hj0FxMI04SOIgiYM0KI7Jt8r2nXbOK10TXg0bFMc2+1bZvtPuft9PKGObFsc2+1bZvtOqgCFlbAPj2GbfKtt32n87mFPG5sbbx8GNN44mDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgLYxjwv9Sdg3W7dnJQRIHaW0cPrOstnTDy08Ofayzerc+rZCOiMPhscIBWz3o5NDHvo7Z58JLTSe56fRAR36YHf1nDkfIQxy8vaNPjpucIme61EfUJeNgOH+VJYmDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEj/AnpMFGs/84S6AAAAAElFTkSuQmCC">
 <link rel="manifest" href="manifest.webmanifest">
 <script>
-(function(){var D=document.documentElement,s=null;D.className='pre';setTimeout(function(){D.classList.remove('pre')},2000);try{s=localStorage.getItem('occ-theme')}catch(e){}
+(function(){var D=document.documentElement,s=null;try{s=localStorage.getItem('occ-theme')}catch(e){}
 var dark=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;D.setAttribute('data-theme',dark?'dark':'light');
 var acc='green';try{var a=localStorage.getItem('occ-accent');if(a&&/^(green|red|black|gray|yellow)$/.test(a))acc=a}catch(e){}D.setAttribute('data-accent',acc);
-var lang='ar';try{if(localStorage.getItem('occ-lang')==='en')lang='en'}catch(e){}D.setAttribute('lang',lang);D.setAttribute('dir',lang==='en'?'ltr':'rtl');
+var lang='ar';try{if(localStorage.getItem('occ-lang')==='en')lang='en'}catch(e){}D.setAttribute('lang',lang);D.setAttribute('dir',lang==='en'?'ltr':'rtl');if(lang==='en'){D.classList.add('pre');setTimeout(function(){D.classList.remove('pre')},2000)}
 var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',dark?'#171315':'#f4efec');})();
 </script>
 <style>
@@ -188,7 +188,7 @@ $("lang-ar").onclick=function(){setLang("ar")};$("lang-en").onclick=function(){s
 document.addEventListener("visibilitychange",function(){if(!document.hidden)render()});
 setTheme(D.getAttribute("data-theme")==="dark");setAccent(D.getAttribute("data-accent"));setLang(lang);D.classList.remove("pre");
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+if("serviceWorker" in navigator){requestAnimationFrame(function(){setTimeout(function(){navigator.serviceWorker.register("sw.js").catch(function(){})},0)})}
 })();
 </script>
 </body>
