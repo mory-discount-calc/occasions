@@ -1,4 +1,4 @@
-var C="fadel-v3";
+var C="fadel-v4";
 var FILES=["./","./index.html","./manifest.webmanifest"];
 function fresh(u){return fetch(u,{cache:"reload"})}
 self.addEventListener("install",function(e){e.waitUntil(caches.open(C).then(function(c){return Promise.all(FILES.map(function(u){return fresh(u).then(function(r){if(!r.ok)throw 0;return c.put(u,r)})}))}).then(function(){return self.skipWaiting()}))});
